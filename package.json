@@ -1,8 +1,24 @@
 {
+	"name": "react-app",
+	"version": "0.1.0",
+	"private": true,
+	"license": "MIT",
+	"homepage": "./",
 	"author": {
 		"name": "Nolan Kovacik",
 		"email": "kovacik.nolan@students.makeschool.com",
-		"url": "https://your-website.com"
+		"url": "https://nebuloid.dev/"
+	},
+	"main": "public/electron.js",
+	"scripts": {
+		"postinstall": "electron-builder install-app-deps",
+		"preelectron-pack": "yarn build",
+		"electron-pack": "build -mw",
+		"electron-dev": "concurrently \"BROWSER=none yarn start\" \"wait-on http://localhost:3000 && electron .\"",
+		"start": "rescripts start",
+		"build": "rescripts build",
+		"test": "rescripts test",
+		"eject": "react-scripts eject"
 	},
 	"build": {
 		"appId": "com.my-website.my-app",
@@ -19,30 +35,6 @@
 			"buildResources": "assets"
 		}
 	},
-	"name": "react-app",
-	"version": "0.1.0",
-	"license": "MIT",
-	"private": true,
-	"homepage": "./",
-	"dependencies": {
-		"electron-is-dev": "^1.0.1",
-		"react": "^16.8.3",
-		"react-dom": "^16.8.3",
-		"react-redux": "^6.0.1",
-		"react-scripts": "^2.1.5",
-		"redux": "^4.0.1"
-	},
-	"main": "public/electron.js",
-	"scripts": {
-		"postinstall": "electron-builder install-app-deps",
-		"preelectron-pack": "yarn build",
-		"electron-pack": "build -mw",
-		"electron-dev": "concurrently \"BROWSER=none yarn start\" \"wait-on http://localhost:3000 && electron .\"",
-		"start": "rescripts start",
-		"build": "rescripts build",
-		"test": "rescripts test",
-		"eject": "react-scripts eject"
-	},
 	"eslintConfig": {
 		"extends": "react-app"
 	},
@@ -52,6 +44,14 @@
 		"not ie <= 11",
 		"not op_mini all"
 	],
+	"dependencies": {
+		"electron-is-dev": "^1.0.1",
+		"react": "^16.8.3",
+		"react-dom": "^16.8.3",
+		"react-redux": "^6.0.1",
+		"react-scripts": "^2.1.5",
+		"redux": "^4.0.1"
+	},
 	"devDependencies": {
 		"@rescripts/cli": "^0.0.10",
 		"@rescripts/rescript-env": "^0.0.10",
